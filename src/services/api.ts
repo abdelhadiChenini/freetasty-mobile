@@ -144,19 +144,44 @@ function paginateSampleRecipes(
 ): PaginatedRecipes {
   const perPage = SAMPLE_RECIPES.length;
   const total = recipes.length;
-  const lastPage = Math.max(1, Math.ceil(total / perPage));
-  const currentPage = Math.min(Math.max(1, page), lastPage);
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  const currentPage = Math.min(Math.max(1, page), totalPages);
   const start = (currentPage - 1) * perPage;
 
   return {
     data: recipes.slice(start, start + perPage),
-    current_page: currentPage,
-    last_page: lastPage,
-    per_page: perPage,
+    page: currentPage,
     total,
-    next_page_url: null,
-    prev_page_url: null,
+    total_pages: totalPages,
   };
+}
+
+function normalizeRecipesResponse(
+  json: unknown,
+  page: number,
+): PaginatedRecipes {
+  if (Array.isArray(json)) {
+    return {
+      data: json as Recipe[],
+      page,
+      total: json.length,
+      total_pages: 1,
+    };
+  }
+
+  if (json && typeof json === 'object') {
+    const object = json as Record<string, unknown>;
+    const data = Array.isArray(object.data) ? (object.data as Recipe[]) : [];
+    return {
+      data,
+      page: typeof object.page === 'number' ? object.page : page,
+      total: typeof object.total === 'number' ? object.total : data.length,
+      total_pages:
+        typeof object.total_pages === 'number' ? object.total_pages : 1,
+    };
+  }
+
+  return { data: [], page, total: 0, total_pages: 1 };
 }
 
 export async function fetchRecipes(
@@ -173,10 +198,10 @@ export async function fetchRecipes(
       params.set('q', query);
     }
 
-    const result = await requestJson<PaginatedRecipes | Recipe[]>(
+    const json: unknown = await requestJson<unknown>(
       `/recipes?${params.toString()}`,
     );
-    return Array.isArray(result) ? paginateSampleRecipes(result, page) : result;
+    return normalizeRecipesResponse(json, page);
   } catch {
     return paginateSampleRecipes(filterSampleRecipes(category, query), page);
   }
@@ -192,10 +217,18 @@ export async function fetchRecipeBySlug(slug: string): Promise<Recipe | null> {
 
 export async function fetchCategories(): Promise<Category[]> {
   try {
-    const result = await requestJson<Category[] | { data: Category[] }>(
-      '/categories',
-    );
-    return Array.isArray(result) ? result : result.data;
+    const json: unknown = await requestJson<unknown>('/categories');
+    if (Array.isArray(json)) {
+      return json as Category[];
+    }
+    if (json && typeof json === 'object') {
+      const object = json as Record<string, unknown>;
+      const categories = object.categories ?? object.data;
+      if (Array.isArray(categories)) {
+        return categories as Category[];
+      }
+    }
+    return [];
   } catch {
     return SAMPLE_CATEGORIES;
   }

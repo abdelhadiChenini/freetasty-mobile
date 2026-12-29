@@ -74,8 +74,8 @@ export default function HomeScreen() {
     });
   };
 
-  const featuredRecipe = recipes[0] ?? null;
-  const listRecipes = recipes.slice(1);
+  const featuredRecipe = (recipes ?? [])[0] ?? null;
+  const listRecipes = (recipes ?? []).slice(1);
 
   const renderRecipeCard = ({ item }: { item: Recipe }) => (
     <Pressable
@@ -139,7 +139,7 @@ export default function HomeScreen() {
                   All
                 </Text>
               </Pressable>
-              {categories.map((category) => {
+              {(categories ?? []).map((category) => {
                 const selected = selectedCategory === category.slug;
                 return (
                   <Pressable
