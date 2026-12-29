@@ -16,22 +16,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Spacing } from '@/constants/theme';
 import { fetchRecipeBySlug } from '@/services/api';
+import { SAVED_RECIPES_KEY, readSavedRecipes } from '@/services/saved-recipes';
 import type { Recipe } from '@/types/recipe';
 
 const ACCENT = '#E8532F';
-const SAVED_RECIPES_KEY = '@freetasty/saved-recipes';
 const KEEP_AWAKE_TAG = 'freetasty-recipe';
-
-async function readSavedRecipes(): Promise<Recipe[]> {
-  try {
-    const raw = await AsyncStorage.getItem(SAVED_RECIPES_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Recipe[]) : [];
-  } catch {
-    return [];
-  }
-}
 
 export default function RecipeDetailScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
