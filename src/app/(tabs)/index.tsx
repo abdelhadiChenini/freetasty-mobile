@@ -123,7 +123,7 @@ export default function HomeScreen() {
                 <Text style={styles.brand} numberOfLines={1}>
                   FreeTasty
                 </Text>
-                <Text style={styles.subtitle} numberOfLines={1}>
+                <Text style={styles.subtitle}>
                   Fresh recipes for every craving
                 </Text>
               </View>
@@ -204,9 +204,11 @@ export default function HomeScreen() {
                       transition={200}
                     />
                     <View style={styles.featuredOverlay}>
-                      <Text style={styles.featuredBadge}>
-                        {featuredRecipe.category.name}
-                      </Text>
+                      {featuredRecipe.category?.name?.trim() ? (
+                        <Text style={styles.featuredBadge}>
+                          {featuredRecipe.category.name.trim()}
+                        </Text>
+                      ) : null}
                       <Text style={styles.featuredTitle} numberOfLines={2}>
                         {featuredRecipe.title}
                       </Text>
@@ -267,7 +269,7 @@ function createStyles(
     headerActions: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: Spacing.one,
+      gap: 8,
       flexShrink: 0,
     },
     toolsPill: {
