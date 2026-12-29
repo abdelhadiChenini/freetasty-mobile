@@ -1,20 +1,45 @@
 import { Platform, StyleSheet, View } from 'react-native';
 import { NativeModules, useColorScheme } from 'react-native';
-
-import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
+import Constants from 'expo-constants';
 
 import { Colors, Spacing } from '@/constants/theme';
 
 const { GoogleMobileAdsNativeModule } = NativeModules;
 
+let BannerAd: any;
+let BannerAdSize: any;
+let TestIds: any;
+
+function loadAdsModule() {
+  if (BannerAd) return;
+  try {
+    const module = require('react-native-google-mobile-ads');
+    BannerAd = module.BannerAd;
+    BannerAdSize = module.BannerAdSize;
+    TestIds = module.TestIds;
+  } catch {
+    BannerAd = null;
+    BannerAdSize = null;
+    TestIds = null;
+  }
+}
+
 const isGoogleMobileAdsAvailable =
-  Platform.OS !== 'web' && !!GoogleMobileAdsNativeModule;
+  Platform.OS !== 'web' &&
+  Constants.appOwnership !== 'expo' &&
+  !!GoogleMobileAdsNativeModule;
 
 export default function AdBanner() {
   const scheme = useColorScheme();
   const theme = Colors[scheme === 'dark' ? 'dark' : 'light'];
 
   if (!isGoogleMobileAdsAvailable) {
+    return null;
+  }
+
+  loadAdsModule();
+
+  if (!BannerAd || !BannerAdSize || !TestIds) {
     return null;
   }
 
