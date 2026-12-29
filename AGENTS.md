@@ -81,3 +81,10 @@ If an Expo tool, skill, or doc leaves you guessing, forces a workaround, or give
 Never include secrets or personal data. Show the user the message and get their consent before sending. If they decline, do not ask again this session.
 
 <!-- END EXPO AGENT CLI MANAGED BLOCK -->
+
+## FreeTasty Mobile App Rules
+- Always use `npx expo install <pkg>` for React Native packages.
+- Keep all API calls pointing to `process.env.EXPO_PUBLIC_API_URL` (`/api/v1`).
+- Do not modify `app.json` bundle IDs or upgrade the Expo SDK without asking.
+- Use strict TypeScript types for all recipes, categories, and API responses.
+- Never hardcode CodeIgniter paths or database logic inside the app.
