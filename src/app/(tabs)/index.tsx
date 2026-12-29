@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import AdBanner from '@/components/ad-banner';
 import { SettingsButton } from '@/components/settings-button';
 import { Colors, Spacing } from '@/constants/theme';
 import { fetchCategories, fetchRecipes } from '@/services/api';
@@ -236,6 +237,7 @@ export default function HomeScreen() {
             <Text style={styles.emptyText}>No recipes in this category yet.</Text>
           )
         }
+        ListFooterComponent={<AdBanner />}
       />
     </SafeAreaView>
   );

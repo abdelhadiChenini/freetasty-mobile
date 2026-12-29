@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Spacing } from '@/constants/theme';
+import AdBanner from '@/components/ad-banner';
 import { fetchRecipeBySlug } from '@/services/api';
 import { SAVED_RECIPES_KEY, readSavedRecipes } from '@/services/saved-recipes';
 import type { Recipe } from '@/types/recipe';
@@ -216,6 +217,7 @@ export default function RecipeDetailScreen() {
               </View>
             ))}
           </View>
+          <AdBanner />
         </ScrollView>
       )}
     </SafeAreaView>
