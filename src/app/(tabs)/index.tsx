@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Link, router, type Href } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -20,8 +20,8 @@ import type { Category, Recipe } from '@/types/recipe';
 
 const ACCENT = '#E8532F';
 
-function recipeHref(slug: string): Href {
-  return `/recipe/${encodeURIComponent(slug)}` as Href;
+function recipeHref(slug: string): `/recipe/${string}` {
+  return `/recipe/${encodeURIComponent(slug)}`;
 }
 
 function totalTime(recipe: Recipe): string {
