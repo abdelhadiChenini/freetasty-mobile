@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SettingsButton } from '@/components/settings-button';
 import { Colors, Spacing } from '@/constants/theme';
 import { fetchCategories, fetchRecipes } from '@/services/api';
 import type { Category, Recipe } from '@/types/recipe';
@@ -126,13 +127,16 @@ export default function HomeScreen() {
                   Fresh recipes for every craving
                 </Text>
               </View>
-              <Link href="/tools" asChild>
-                <Pressable style={styles.toolsPill}>
-                  <Text style={styles.toolsPillText} numberOfLines={1}>
-                    Tools
-                  </Text>
-                </Pressable>
-              </Link>
+              <View style={styles.headerActions}>
+                <Link href="/tools" asChild>
+                  <Pressable style={styles.toolsPill}>
+                    <Text style={styles.toolsPillText} numberOfLines={1}>
+                      Tools
+                    </Text>
+                  </Pressable>
+                </Link>
+                <SettingsButton />
+              </View>
             </View>
 
             <ScrollView
@@ -184,13 +188,19 @@ export default function HomeScreen() {
                 <Link href={recipeHref(featuredRecipe.slug)} asChild>
                   <Pressable
                     style={({ pressed }) => [
-                      styles.featuredCard,
+                      {
+                        width: '100%',
+                        height: 210,
+                        borderRadius: 16,
+                        overflow: 'hidden',
+                        backgroundColor: '#18181b',
+                      },
                       pressed && styles.pressed,
                     ]}>
                     <Image
                       source={featuredRecipe.image_url}
                       contentFit="cover"
-                      style={{ width: '100%', height: '100%' }}
+                      style={{ width: '100%', height: 210 }}
                       transition={200}
                     />
                     <View style={styles.featuredOverlay}>
@@ -254,6 +264,12 @@ function createStyles(
       flex: 1,
       minWidth: 0,
     },
+    headerActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: Spacing.one,
+      flexShrink: 0,
+    },
     toolsPill: {
       flexShrink: 0,
       paddingHorizontal: 14,
@@ -311,14 +327,6 @@ function createStyles(
       fontWeight: '700',
       color: theme.text,
       marginBottom: Spacing.one + 2,
-    },
-    featuredCard: {
-      width: '100%',
-      height: 210,
-      borderRadius: 16,
-      overflow: 'hidden',
-      backgroundColor: theme.backgroundElement,
-      marginBottom: Spacing.three,
     },
     featuredOverlay: {
       position: 'absolute',

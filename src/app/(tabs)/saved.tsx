@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SettingsButton } from '@/components/settings-button';
 import { Colors, Spacing } from '@/constants/theme';
 import { readSavedRecipes } from '@/services/saved-recipes';
 import type { Recipe } from '@/types/recipe';
@@ -76,14 +77,17 @@ export default function SavedScreen() {
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text style={styles.heading}>Saved Recipes</Text>
-            <Text style={styles.subtitle}>
-              {recipes.length === 0
-                ? 'Your offline cookbook'
-                : `${recipes.length} saved ${
-                    recipes.length === 1 ? 'recipe' : 'recipes'
-                  }`}
-            </Text>
+            <View style={styles.headerText}>
+              <Text style={styles.heading}>Saved Recipes</Text>
+              <Text style={styles.subtitle}>
+                {recipes.length === 0
+                  ? 'Your offline cookbook'
+                  : `${recipes.length} saved ${
+                      recipes.length === 1 ? 'recipe' : 'recipes'
+                    }`}
+              </Text>
+            </View>
+            <SettingsButton />
           </View>
         }
         ListEmptyComponent={
@@ -114,8 +118,16 @@ function createStyles(
       gap: Spacing.two,
     },
     header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: Spacing.two,
       paddingTop: Spacing.two,
       paddingBottom: Spacing.three,
+    },
+    headerText: {
+      flex: 1,
+      minWidth: 0,
     },
     heading: {
       fontSize: 30,

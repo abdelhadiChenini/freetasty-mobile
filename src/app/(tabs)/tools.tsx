@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SettingsButton } from '@/components/settings-button';
 import { Colors, Spacing } from '@/constants/theme';
 
 const ACCENT = '#E8532F';
@@ -82,10 +83,13 @@ export default function ToolsScreen() {
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.heading}>Kitchen Tools</Text>
-          <Text style={styles.subtitle}>
-            Quick helpers for everyday cooking
-          </Text>
+          <View style={styles.headerText}>
+            <Text style={styles.heading}>Kitchen Tools</Text>
+            <Text style={styles.subtitle}>
+              Quick helpers for everyday cooking
+            </Text>
+          </View>
+          <SettingsButton />
         </View>
 
         <Text style={styles.sectionTitle}>Air Fryer Converter</Text>
@@ -192,8 +196,16 @@ function createStyles(
       gap: Spacing.two,
     },
     header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: Spacing.two,
       paddingTop: Spacing.two,
       paddingBottom: Spacing.three,
+    },
+    headerText: {
+      flex: 1,
+      minWidth: 0,
     },
     heading: {
       fontSize: 30,

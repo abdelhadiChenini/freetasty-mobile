@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SettingsButton } from '@/components/settings-button';
 import { Colors, Spacing } from '@/constants/theme';
 import { fetchRecipes } from '@/services/api';
 import type { Recipe } from '@/types/recipe';
@@ -91,7 +92,10 @@ export default function SearchScreen() {
         ListHeaderComponent={
           <View>
             <View style={styles.header}>
-              <Text style={styles.heading}>Search</Text>
+              <View style={styles.headerTop}>
+                <Text style={styles.heading}>Search</Text>
+                <SettingsButton />
+              </View>
               <View style={styles.searchBar}>
                 <TextInput
                   value={query}
@@ -154,6 +158,12 @@ function createStyles(
       paddingTop: Spacing.four,
       paddingBottom: Spacing.three,
       gap: Spacing.three,
+    },
+    headerTop: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: Spacing.two,
     },
     heading: {
       fontSize: 30,

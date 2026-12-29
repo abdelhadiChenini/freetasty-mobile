@@ -14,3 +14,12 @@ export async function readSavedRecipes(): Promise<Recipe[]> {
     return [];
   }
 }
+
+export async function clearSavedRecipes(): Promise<boolean> {
+  try {
+    await AsyncStorage.removeItem(SAVED_RECIPES_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
