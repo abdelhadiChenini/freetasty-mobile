@@ -10,8 +10,8 @@ export interface Recipe {
   slug: string;
   title: string;
   image_url: string;
-  prep_time: number;
-  cook_time: number;
+  prep_time: string | number | null;
+  cook_time: string | number | null;
   category: Category;
   ingredients: string[];
   instructions: string[];

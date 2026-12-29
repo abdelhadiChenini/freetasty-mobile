@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing } from '@/constants/theme';
 import { readSavedRecipes } from '@/services/saved-recipes';
 import type { Recipe } from '@/types/recipe';
+import { formatTimeLine } from '@/utils/format';
 
 const ACCENT = '#E8532F';
 
@@ -58,7 +59,7 @@ export default function SavedScreen() {
             {item.title}
           </Text>
           <Text style={styles.meta}>
-            {item.prep_time + item.cook_time} min
+            {formatTimeLine(item.prep_time, item.cook_time)}
           </Text>
         </View>
         <Text style={styles.chevron}>›</Text>

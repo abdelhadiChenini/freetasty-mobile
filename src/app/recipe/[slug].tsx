@@ -18,6 +18,7 @@ import { Colors, Spacing } from '@/constants/theme';
 import { fetchRecipeBySlug } from '@/services/api';
 import { SAVED_RECIPES_KEY, readSavedRecipes } from '@/services/saved-recipes';
 import type { Recipe } from '@/types/recipe';
+import { formatDuration } from '@/utils/format';
 
 const ACCENT = '#E8532F';
 const KEEP_AWAKE_TAG = 'freetasty-recipe';
@@ -131,11 +132,15 @@ export default function RecipeDetailScreen() {
           <View style={styles.timeRow}>
             <View style={styles.timeBox}>
               <Text style={styles.timeLabel}>Prep</Text>
-              <Text style={styles.timeValue}>{recipe.prep_time} min</Text>
+              <Text style={styles.timeValue}>
+                {formatDuration(recipe.prep_time) || '—'}
+              </Text>
             </View>
             <View style={styles.timeBox}>
               <Text style={styles.timeLabel}>Cook</Text>
-              <Text style={styles.timeValue}>{recipe.cook_time} min</Text>
+              <Text style={styles.timeValue}>
+                {formatDuration(recipe.cook_time) || '—'}
+              </Text>
             </View>
           </View>
 
@@ -164,7 +169,7 @@ export default function RecipeDetailScreen() {
               ]}
               onPress={() => setKeepAwake((current) => !current)}>
               <Text style={styles.awakeButtonText}>
-                Keep Screen Awake: {keepAwake ? 'On' : 'Off'}
+                Awake: {keepAwake ? 'On' : 'Off'}
               </Text>
             </Pressable>
           </View>
@@ -337,7 +342,7 @@ function createStyles(
     },
     awakeButtonText: {
       color: theme.text,
-      fontSize: 14,
+      fontSize: 15,
       fontWeight: '700',
     },
     sectionTitle: {

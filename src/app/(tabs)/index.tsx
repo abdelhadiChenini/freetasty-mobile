@@ -17,15 +17,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing } from '@/constants/theme';
 import { fetchCategories, fetchRecipes } from '@/services/api';
 import type { Category, Recipe } from '@/types/recipe';
+import { formatTimeLine } from '@/utils/format';
 
 const ACCENT = '#E8532F';
 
 function recipeHref(slug: string): `/recipe/${string}` {
   return `/recipe/${encodeURIComponent(slug)}`;
-}
-
-function totalTime(recipe: Recipe): string {
-  return `${recipe.prep_time + recipe.cook_time} min`;
 }
 
 export default function HomeScreen() {
@@ -77,28 +74,32 @@ export default function HomeScreen() {
   const featuredRecipe = (recipes ?? [])[0] ?? null;
   const listRecipes = (recipes ?? []).slice(1);
 
-  const renderRecipeCard = ({ item }: { item: Recipe }) => (
-    <Pressable
-      style={({ pressed }) => [styles.recipeCard, pressed && styles.pressed]}
-      onPress={() => router.push(recipeHref(item.slug))}>
-      <Image
-        source={item.image_url}
-        contentFit="cover"
-        style={styles.recipeThumbnail}
-        transition={200}
-      />
-      <View style={styles.recipeCardBody}>
-        <Text style={styles.recipeCardCategory}>{item.category.name}</Text>
-        <Text style={styles.recipeCardTitle} numberOfLines={2}>
-          {item.title}
-        </Text>
-        <Text style={styles.recipeCardMeta}>
-          {totalTime(item)} · {item.ingredients.length} ingredients
-        </Text>
-      </View>
-      <Text style={styles.chevron}>›</Text>
-    </Pressable>
-  );
+  const renderRecipeCard = ({ item }: { item: Recipe }) => {
+    const time = formatTimeLine(item.prep_time, item.cook_time);
+    const meta = time
+      ? `${time} · ${item.ingredients.length} ingredients`
+      : `${item.ingredients.length} ingredients`;
+    return (
+      <Pressable
+        style={({ pressed }) => [styles.recipeCard, pressed && styles.pressed]}
+        onPress={() => router.push(recipeHref(item.slug))}>
+        <Image
+          source={item.image_url}
+          contentFit="cover"
+          style={styles.recipeThumbnail}
+          transition={200}
+        />
+        <View style={styles.recipeCardBody}>
+          <Text style={styles.recipeCardCategory}>{item.category.name}</Text>
+          <Text style={styles.recipeCardTitle} numberOfLines={2}>
+            {item.title}
+          </Text>
+          <Text style={styles.recipeCardMeta}>{meta}</Text>
+        </View>
+        <Text style={styles.chevron}>›</Text>
+      </Pressable>
+    );
+  };
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -117,8 +118,21 @@ export default function HomeScreen() {
         ListHeaderComponent={
           <View>
             <View style={styles.header}>
-              <Text style={styles.brand}>FreeTasty</Text>
-              <Text style={styles.subtitle}>Fresh recipes for every craving</Text>
+              <View style={styles.headerText}>
+                <Text style={styles.brand} numberOfLines={1}>
+                  FreeTasty
+                </Text>
+                <Text style={styles.subtitle} numberOfLines={1}>
+                  Fresh recipes for every craving
+                </Text>
+              </View>
+              <Link href="/tools" asChild>
+                <Pressable style={styles.toolsPill}>
+                  <Text style={styles.toolsPillText} numberOfLines={1}>
+                    Tools
+                  </Text>
+                </Pressable>
+              </Link>
             </View>
 
             <ScrollView
@@ -176,7 +190,7 @@ export default function HomeScreen() {
                     <Image
                       source={featuredRecipe.image_url}
                       contentFit="cover"
-                      style={styles.featuredImage}
+                      style={{ width: '100%', height: '100%' }}
                       transition={200}
                     />
                     <View style={styles.featuredOverlay}>
@@ -187,8 +201,10 @@ export default function HomeScreen() {
                         {featuredRecipe.title}
                       </Text>
                       <Text style={styles.featuredMeta}>
-                        Prep {featuredRecipe.prep_time} min · Cook{' '}
-                        {featuredRecipe.cook_time} min
+                        {formatTimeLine(
+                          featuredRecipe.prep_time,
+                          featuredRecipe.cook_time,
+                        )}
                       </Text>
                     </View>
                   </Pressable>
@@ -227,8 +243,30 @@ function createStyles(
       gap: Spacing.two,
     },
     header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: Spacing.two,
       paddingTop: Spacing.two,
       paddingBottom: Spacing.two,
+    },
+    headerText: {
+      flex: 1,
+      minWidth: 0,
+    },
+    toolsPill: {
+      flexShrink: 0,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+      borderRadius: 999,
+      backgroundColor: theme.backgroundElement,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    toolsPillText: {
+      fontSize: 14,
+      fontWeight: '700',
+      color: theme.text,
     },
     brand: {
       fontSize: 32,
@@ -275,15 +313,12 @@ function createStyles(
       marginBottom: Spacing.one + 2,
     },
     featuredCard: {
-      height: 200,
+      width: '100%',
+      height: 210,
       borderRadius: 16,
       overflow: 'hidden',
       backgroundColor: theme.backgroundElement,
       marginBottom: Spacing.three,
-    },
-    featuredImage: {
-      width: '100%',
-      height: '100%',
     },
     featuredOverlay: {
       position: 'absolute',

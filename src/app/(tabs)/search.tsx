@@ -16,6 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing } from '@/constants/theme';
 import { fetchRecipes } from '@/services/api';
 import type { Recipe } from '@/types/recipe';
+import { formatTimeLine } from '@/utils/format';
 
 const ACCENT = '#E8532F';
 
@@ -71,7 +72,7 @@ export default function SearchScreen() {
             {item.title}
           </Text>
           <Text style={styles.meta}>
-            {item.prep_time + item.cook_time} min
+            {formatTimeLine(item.prep_time, item.cook_time)}
           </Text>
         </View>
         <Text style={styles.chevron}>{'>'}</Text>
@@ -148,7 +149,6 @@ function createStyles(
     listContent: {
       paddingHorizontal: Spacing.three,
       paddingBottom: Spacing.five,
-      gap: Spacing.two,
     },
     header: {
       paddingTop: Spacing.four,
@@ -197,15 +197,16 @@ function createStyles(
     card: {
       flexDirection: 'row',
       alignItems: 'center',
+      backgroundColor: '#18181b',
       padding: 12,
       borderRadius: 14,
-      backgroundColor: '#18181b',
+      marginBottom: 10,
       gap: 12,
     },
     thumbnail: {
       width: 72,
       height: 72,
-      borderRadius: 12,
+      borderRadius: 10,
     },
     cardBody: {
       flex: 1,
