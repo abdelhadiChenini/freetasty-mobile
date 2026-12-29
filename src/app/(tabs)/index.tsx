@@ -228,7 +228,7 @@ function createStyles(
     },
     header: {
       paddingTop: Spacing.two,
-      paddingBottom: Spacing.three,
+      paddingBottom: Spacing.two,
     },
     brand: {
       fontSize: 32,
@@ -243,7 +243,7 @@ function createStyles(
     },
     chipRow: {
       gap: Spacing.two,
-      paddingBottom: Spacing.three,
+      paddingBottom: Spacing.two,
     },
     chip: {
       paddingVertical: Spacing.two,
@@ -272,11 +272,11 @@ function createStyles(
       fontSize: 18,
       fontWeight: '700',
       color: theme.text,
-      marginBottom: Spacing.two,
+      marginBottom: Spacing.one + 2,
     },
     featuredCard: {
-      height: 220,
-      borderRadius: 20,
+      height: 200,
+      borderRadius: 16,
       overflow: 'hidden',
       backgroundColor: theme.backgroundElement,
       marginBottom: Spacing.three,

@@ -74,7 +74,7 @@ export default function SearchScreen() {
             {item.prep_time + item.cook_time} min
           </Text>
         </View>
-        <Text style={styles.chevron}>›</Text>
+        <Text style={styles.chevron}>{'>'}</Text>
       </Pressable>
     </Link>
   );
@@ -151,7 +151,7 @@ function createStyles(
       gap: Spacing.two,
     },
     header: {
-      paddingTop: Spacing.two,
+      paddingTop: Spacing.four,
       paddingBottom: Spacing.three,
       gap: Spacing.three,
     },
@@ -197,14 +197,14 @@ function createStyles(
     card: {
       flexDirection: 'row',
       alignItems: 'center',
-      padding: Spacing.two,
-      borderRadius: 16,
-      backgroundColor: theme.backgroundElement,
-      gap: Spacing.three,
+      padding: 12,
+      borderRadius: 14,
+      backgroundColor: '#18181b',
+      gap: 12,
     },
     thumbnail: {
-      width: 84,
-      height: 84,
+      width: 72,
+      height: 72,
       borderRadius: 12,
     },
     cardBody: {
@@ -220,16 +220,18 @@ function createStyles(
     title: {
       fontSize: 16,
       fontWeight: '700',
-      color: theme.text,
+      color: '#ffffff',
     },
     meta: {
       fontSize: 13,
-      color: theme.textSecondary,
+      color: '#a1a1aa',
     },
     chevron: {
-      fontSize: 24,
-      color: theme.textSecondary,
-      paddingRight: Spacing.one,
+      fontSize: 20,
+      fontWeight: '700',
+      color: '#a1a1aa',
+      marginLeft: 'auto',
+      textAlign: 'right',
     },
     emptyState: {
       alignItems: 'center',
